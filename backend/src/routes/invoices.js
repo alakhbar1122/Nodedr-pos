@@ -31,8 +31,8 @@ router.post('/', async (req, res) => {
   }
 
   try {
-    const { invoice } = await performCheckout(body, { source: 'POS', cashierName: req.user.name, user: req.user });
-    res.status(201).json(invoiceFor(req.user, invoice));
+    const { invoice, deduplicated } = await performCheckout(body, { source: 'POS', cashierName: req.user.name, user: req.user });
+    res.status(deduplicated ? 200 : 201).json(invoiceFor(req.user, invoice));
   } catch (err) {
     const status = err.status || 500;
     if (status === 500) console.error(err);

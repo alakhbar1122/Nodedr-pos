@@ -126,6 +126,15 @@ async function performCheckout(body, ctx = {}) {
         });
         if (prior) return { invoice: prior, deduplicated: true };
       }
+      // A concurrent request may have won the same clientRef.
+      // Return its invoice instead of retrying an already-completed sale.
+      if (body.clientRef) {
+        const prior = await prisma.invoice.findUnique({
+          where: { clientRef: body.clientRef },
+          include: { items: true, payments: true },
+        });
+        if (prior) return { invoice: prior, deduplicated: true };
+      }
       if (attempt >= 3) throw e;
     }
   }

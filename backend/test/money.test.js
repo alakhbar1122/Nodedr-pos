@@ -90,10 +90,17 @@ test('due collected outside a bill is in the drawer only when paid in cash', asy
   assert.equal((await admin.get('/api/shifts/current')).data.expectedCash, before + 30);
 });
 
-test('a repeated checkout request returns the same bill', async () => {
+test('a repeated checkout request returns the same bill without deducting stock twice', async () => {
   const body = { items: [{ productId: product.id, quantity: 1 }], paymentMethod: 'UPI', clientRef: 'till-1-abcdef' };
+  const stockBefore = (await admin.get('/api/products')).data.find((p) => p.id === product.id).stock;
+
   const [a, b] = await Promise.all([admin.post('/api/invoices', body), admin.post('/api/invoices', body)]);
+
   assert.equal(a.data.id, b.data.id);
+  assert.deepEqual([a.status, b.status].sort(), [200, 201]);
+
+  const stockAfter = (await admin.get('/api/products')).data.find((p) => p.id === product.id).stock;
+  assert.equal(stockAfter, stockBefore - 1, 'duplicate checkout must not deduct stock twice');
 });
 
 test('CSV export includes the whole end date', async () => {
