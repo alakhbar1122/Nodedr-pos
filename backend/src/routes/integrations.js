@@ -6,6 +6,7 @@ const stores = require('../lib/stores');
 const { encryptJson, decryptJson, decrypt } = require('../lib/secretBox');
 
 const { publicBaseUrl } = require('../lib/http');
+const { getSettings } = require('../lib/settings');
 // ---- admin management (session auth) ----
 const admin = express.Router();
 admin.use(requireAuth, requireAdmin);
@@ -90,6 +91,13 @@ hook.post('/:platform/:id', async (req, res) => {
     return res.status(401).json({ error: 'Bad signature' });
   }
   try {
+    const settings = await getSettings();
+    if (!settings?.ordersEnabled) {
+      return res.status(503).json({
+        error: 'Orders feature is disabled',
+        code: 'FEATURE_DISABLED',
+      });
+    }
     prisma.integration.update({ where: { id }, data: { lastEventAt: new Date() } }).catch(() => {});
     const out = await stores.ingest(it, req.body || {});
     if (out.ignored) return res.status(202).json({ ignored: out.ignored });

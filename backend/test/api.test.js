@@ -162,6 +162,71 @@ test('MCP: initialize, list tools by scope, call create_bill', async () => {
   assert.equal(noAuth.status, 401);
 });
 
+
+test('MCP: Orders tools are blocked while disabled; product search remains available', async () => {
+  assert.equal((await admin.get('/api/settings')).data.ordersEnabled, false);
+
+  const made = await admin.post('/api/api-keys', {
+    name: 'mcp-orders-disabled-test',
+    scopes: ['products:read', 'orders:write'],
+    confirmPassword: PW,
+  });
+  assert.equal(made.status, 201, JSON.stringify(made.data));
+
+  const hdr = {
+    authorization: `Bearer ${made.data.apiKey}`,
+    accept: 'application/json, text/event-stream',
+  };
+
+  const rpc = async (id, method, params) => {
+    const r = await fetch(`${srv.base}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...hdr },
+      body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
+    });
+    const t = await r.text();
+    const line = t.split('\n').find((l) => l.startsWith('data:'));
+    return JSON.parse(line ? line.slice(5) : t);
+  };
+
+  const init = await rpc(1, 'initialize', {
+    protocolVersion: '2025-03-26',
+    capabilities: {},
+    clientInfo: { name: 'orders-disabled-test', version: '1' },
+  });
+  assert.equal(init.result.serverInfo.name, 'nodedr-pos');
+
+  const tools = await rpc(2, 'tools/list', {});
+  const names = tools.result.tools.map((t) => t.name);
+  assert.ok(names.includes('create_order'));
+  assert.ok(names.includes('get_order'));
+  assert.ok(names.includes('search_products'));
+
+  const create = await rpc(3, 'tools/call', {
+    name: 'create_order',
+    arguments: {
+      externalId: 'mcp-disabled-test-order',
+      items: [{ sku: 'PHONE-1', quantity: 1 }],
+    },
+  });
+  assert.equal(create.result.isError, true, JSON.stringify(create));
+  assert.match(create.result.content[0].text, /Orders feature is disabled/);
+
+  const get = await rpc(4, 'tools/call', {
+    name: 'get_order',
+    arguments: { externalId: 'mcp-disabled-test-order' },
+  });
+  assert.equal(get.result.isError, true, JSON.stringify(get));
+  assert.match(get.result.content[0].text, /Orders feature is disabled/);
+
+  const search = await rpc(5, 'tools/call', {
+    name: 'search_products',
+    arguments: { query: 'PHONE-1' },
+  });
+  assert.equal(search.result.isError, undefined, JSON.stringify(search));
+  assert.match(search.result.content[0].text, /PHONE-1/);
+});
+
 // ---------------------------------------------------------------------------
 // Roadmap features
 // ---------------------------------------------------------------------------
@@ -408,6 +473,17 @@ test('store webhooks: bad signature rejected, valid Woo order becomes an order',
   const pub = client(srv.base);
   const bad = await pub.raw(url, body, 'application/json', { 'x-wc-webhook-signature': 'AAAA' });
   assert.equal(bad.status, 401);
+
+  // A valid signature must not create an order while the Orders feature is off.
+  const disabled = await admin.put('/api/settings', { ordersEnabled: false, confirmPassword: PW });
+  assert.equal(disabled.status, 200, JSON.stringify(disabled.data));
+  const blocked = await pub.raw(url, body, 'application/json', { 'x-wc-webhook-signature': sig });
+  assert.equal(blocked.status, 503, JSON.stringify(blocked.data));
+  assert.equal(blocked.data.code, 'FEATURE_DISABLED');
+
+  // Re-enabling Orders allows the same signed webhook to be processed.
+  const enabled = await admin.put('/api/settings', { ordersEnabled: true, confirmPassword: PW });
+  assert.equal(enabled.status, 200, JSON.stringify(enabled.data));
   const ok = await pub.raw(url, body, 'application/json', { 'x-wc-webhook-signature': sig });
   assert.equal(ok.status, 200, JSON.stringify(ok.data));
   assert.ok(ok.data.orderId);

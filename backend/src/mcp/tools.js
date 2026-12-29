@@ -13,6 +13,7 @@ const orders = require('../lib/orders');
 
 const { writeStockLevel } = require('../lib/stock');
 const { httpError } = require('../lib/http');
+const { getSettings } = require('../lib/settings');
 const text = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] });
 const fail = (message) => ({ content: [{ type: 'text', text: JSON.stringify({ error: message }) }], isError: true });
 
@@ -34,6 +35,12 @@ function wrap(fn) {
 
 function registerTools(server, { apiKey, scopes, baseUrl }) {
   const has = (s) => scopes.includes(s);
+  const requireOrdersEnabled = async () => {
+    const settings = await getSettings();
+    if (!settings?.ordersEnabled) {
+      throw httpError('Orders feature is disabled', 404);
+    }
+  };
 
   if (has('products:read')) {
     server.registerTool(
@@ -147,6 +154,7 @@ function registerTools(server, { apiKey, scopes, baseUrl }) {
         },
       },
       wrap(async (a) => {
+        await requireOrdersEnabled();
         const products = await prisma.product.findMany({ where: { sku: { in: a.items.map((i) => i.sku) } } });
         const items = a.items.map((i) => {
           const p = products.find((x) => x.sku === i.sku);
@@ -165,6 +173,7 @@ function registerTools(server, { apiKey, scopes, baseUrl }) {
       'get_order',
       { title: 'Get order', description: 'Status of an order created through this key (by your externalId).', inputSchema: { externalId: z.string().min(1).max(120) } },
       wrap(async ({ externalId }) => {
+        await requireOrdersEnabled();
         const o = await prisma.order.findFirst({ where: { apiKeyId: apiKey.id, externalId }, include: { items: true } });
         return o ? text(orders.publicOrder(o)) : fail('Order not found');
       })
