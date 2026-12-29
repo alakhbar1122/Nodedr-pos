@@ -72,6 +72,7 @@ const fields = {
     .refine((list) => list.some((m) => m.code === 'CASH'), { message: 'Cash cannot be removed' })
     .refine((list) => new Set(list.map((m) => m.code)).size === list.length, { message: 'Payment methods must be unique' }),
   serialTracking: z.boolean(),
+  ordersEnabled: z.boolean(),
 };
 
 // POST (onboarding, create-once): every field required or defaulted.
@@ -99,6 +100,7 @@ const createSchema = z.object({
   invoiceLayout: fields.invoiceLayout.default('receipt'),
   cashDrawer: fields.cashDrawer.default(false),
   serialTracking: fields.serialTracking.default(false),
+  ordersEnabled: fields.ordersEnabled.default(false),
 });
 
 // PUT (partial update): no defaults anywhere, so an omitted key is simply

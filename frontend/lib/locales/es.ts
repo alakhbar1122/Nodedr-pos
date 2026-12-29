@@ -887,6 +887,11 @@ export const es: Record<TranslationKey, string> = {
   "settings.features.descOn": "Activado — marca los productos como seguidos por IMEI en Inventario → editar producto.",
   "settings.features.descOff": "Desactivado",
   "settings.features.save": "Guardar",
+  "settings.features.ordersTitle": "Pedidos en línea y recogida en tienda",
+  "settings.features.ordersDesc": "Actívalo si tu tienda acepta pedidos desde una web u otra tienda conectada. El personal puede gestionar, preparar y entregar los pedidos.",
+  "settings.features.ordersToggle": "Activar gestión de pedidos",
+  "settings.features.ordersOn": "Activado — la página y la API de pedidos están disponibles.",
+  "settings.features.ordersOff": "Desactivado — la gestión y sus API están ocultas y bloqueadas. Los pedidos y reservas existentes se conservan.",
 
   "settings.email.title": "Correo programado de ventas",
   "settings.email.desc": "Un resumen de ingresos, beneficio, productos más vendidos y bajo stock, enviado después de las 8:00 — a diario con el día anterior, o los lunes con la semana pasada. Usa tu propia cuenta de correo; la contraseña se guarda cifrada.",

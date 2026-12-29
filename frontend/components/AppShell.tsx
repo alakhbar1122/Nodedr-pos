@@ -47,14 +47,14 @@ import type { TranslationKey } from "@/lib/i18n";
 import type { Permission } from "@/lib/types";
 import { currencySymbolOf } from "@/lib/format";
 
-type NavItem = { href: string; labelKey: TranslationKey; shortKey?: TranslationKey; icon: typeof LayoutDashboard; adminOnly?: boolean; perm?: Permission; hubOnly?: boolean; staffOnly?: boolean; primary?: boolean; serialOnly?: boolean };
+type NavItem = { href: string; labelKey: TranslationKey; shortKey?: TranslationKey; icon: typeof LayoutDashboard; adminOnly?: boolean; perm?: Permission; hubOnly?: boolean; staffOnly?: boolean; primary?: boolean; serialOnly?: boolean; ordersOnly?: boolean };
 
 // staffOnly = hidden from read-only franchisor accounts (they get Reports +
 // Branches only). perm = needs that granular right (admins always pass).
 const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard, staffOnly: true, primary: true },
   { href: "/pos", labelKey: "nav.pos", shortKey: "nav.posShort", icon: ScanBarcode, staffOnly: true, primary: true },
-  { href: "/orders", labelKey: "nav.orders", shortKey: "nav.ordersShort", icon: ShoppingBag, perm: "orders", primary: true },
+  { href: "/orders", labelKey: "nav.orders", shortKey: "nav.ordersShort", icon: ShoppingBag, perm: "orders", primary: true, ordersOnly: true },
   { href: "/inventory", labelKey: "nav.inventory", icon: Package, staffOnly: true, primary: true },
   { href: "/purchasing", labelKey: "nav.purchasing", icon: Truck, perm: "purchasing" },
   { href: "/customers", labelKey: "nav.customers", icon: Users, staffOnly: true },
@@ -108,6 +108,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const visibleItems = NAV_ITEMS.filter((item) => {
     if (!me) return false;
     if (item.serialOnly && !shop?.serialTracking) return false;
+    if (item.ordersOnly && !shop?.ordersEnabled) return false;
     if (item.hubOnly) return isHub && (isAdmin(me) || isFranchisor(me));
     if (item.adminOnly) return isAdmin(me);
     if (item.staffOnly) return me.role !== "franchisor";

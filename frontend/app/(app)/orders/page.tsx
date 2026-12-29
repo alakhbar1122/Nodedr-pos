@@ -47,6 +47,7 @@ export default function OrdersPage() {
     queryKey: queryKeys.orders,
     queryFn: () => api.get<Order[]>("/orders?status=NEW,PACKING,READY,COLLECTED&limit=200"),
     refetchInterval: 15_000,
+    enabled: shop?.ordersEnabled === true,
   });
 
   const move = useMutation({
@@ -90,6 +91,10 @@ export default function OrdersPage() {
     } catch (e) {
       show(describeApiError(e, t("orders.noOrderWithCode")), "error");
     }
+  }
+
+  if (shop && !shop.ordersEnabled) {
+    return <div className="p-6 text-sm text-foreground-muted">Order management is disabled. An administrator can enable it in Settings → Features.</div>;
   }
 
   return (

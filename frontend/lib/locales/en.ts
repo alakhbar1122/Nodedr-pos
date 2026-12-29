@@ -885,6 +885,11 @@ export const en = {
   "settings.features.descOn": "On — flag products as IMEI-tracked in Inventory → edit product.",
   "settings.features.descOff": "Off",
   "settings.features.save": "Save",
+  "settings.features.ordersTitle": "Online orders & click-and-collect",
+  "settings.features.ordersDesc": "Enable this if your shop accepts orders from a website or another connected storefront. Staff can manage incoming orders, prepare them and hand them over.",
+  "settings.features.ordersToggle": "Enable order management",
+  "settings.features.ordersOn": "On — the Orders page and order API are available.",
+  "settings.features.ordersOff": "Off — order management is hidden and its APIs are blocked. Existing orders and reservations are preserved.",
 
   "settings.email.title": "Scheduled sales e-mail",
   "settings.email.desc": "A summary of revenue, profit, top products and low stock, sent after 8 am — daily for yesterday, or on Mondays for last week. Uses your own mail account; the password is stored encrypted.",

@@ -2,13 +2,26 @@ const express = require('express');
 const { z } = require('zod');
 const prisma = require('../lib/prisma');
 const { requireAuth, requirePerm } = require('../middleware/auth');
+const { getSettings } = require('../lib/settings');
 const orders = require('../lib/orders');
 
 const { httpError } = require('../lib/http');
 const { ORDER_STATUSES } = require('../lib/statuses');
 const { invoiceFor } = require('../lib/serialize');
 const router = express.Router();
-router.use(requireAuth, requirePerm('orders'));
+async function requireOrdersEnabled(req, res, next) {
+  try {
+    const settings = await getSettings();
+    if (!settings?.ordersEnabled) {
+      return res.status(404).json({ error: 'Orders feature is disabled', code: 'FEATURE_DISABLED' });
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
+}
+
+router.use(requireAuth, requireOrdersEnabled, requirePerm('orders'));
 
 const wrap = (fn) => async (req, res) => {
   try {

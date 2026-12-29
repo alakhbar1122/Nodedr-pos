@@ -81,6 +81,7 @@ export interface ShopSettings {
   termsText: string | null;
   cashDrawer: boolean;
   serialTracking: boolean;
+  ordersEnabled: boolean;
   terminalProvider: "none" | "stripe" | "square";
   fxRates: string | null;
   reportEmail: string | null;

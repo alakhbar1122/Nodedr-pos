@@ -20,6 +20,18 @@ const { writeStockLevel } = require('../lib/stock');
 const { ORDER_STATUS, ORDER_STATUSES } = require('../lib/statuses');
 const router = express.Router();
 
+async function requireOrdersEnabled(req, res, next) {
+  try {
+    const settings = await getSettings();
+    if (!settings?.ordersEnabled) {
+      return res.status(404).json({ error: 'Orders feature is disabled', code: 'FEATURE_DISABLED' });
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
+}
+
 // This is the one surface in the app meant to be reachable from the public
 // internet (an external storefront calling in), not just the shop LAN — so
 // it gets its own, stricter rate limit on top of the app-wide one in
@@ -227,7 +239,7 @@ const orderSchema = z.object({
   paymentRef: z.string().trim().max(120).optional(),
 });
 
-router.post('/orders', requireApiKey({ scope: 'orders:write' }), async (req, res) => {
+router.post('/orders', requireApiKey({ scope: 'orders:write' }), requireOrdersEnabled, async (req, res) => {
   const p = orderSchema.safeParse(req.body);
   if (!p.success) return res.status(400).json({ error: 'Invalid input', details: p.error.flatten() });
   try {
@@ -248,7 +260,7 @@ router.post('/orders', requireApiKey({ scope: 'orders:write' }), async (req, res
 
 // Poll fallback for stores that can't take webhooks: own orders only, newest
 // first. ?status=NEW,READY&updatedSince=ISO&limit=100
-router.get('/orders', requireApiKey({ scope: 'orders:write' }), async (req, res) => {
+router.get('/orders', requireApiKey({ scope: 'orders:write' }), requireOrdersEnabled, async (req, res) => {
   const statuses = String(req.query.status || '').split(',').filter((x) => ORDER_STATUSES.includes(x));
   const since = req.query.updatedSince ? new Date(String(req.query.updatedSince)) : null;
   if (since && Number.isNaN(since.getTime())) return res.status(400).json({ error: 'updatedSince must be an ISO date' });
@@ -266,13 +278,13 @@ async function findOwnOrder(req) {
   return prisma.order.findFirst({ where: { apiKeyId: req.apiKey.id, OR: [{ externalId: ref }, ...(Number.isInteger(Number(ref)) ? [{ id: Number(ref) }] : [])] }, include: { items: true } });
 }
 
-router.get('/orders/:ref', requireApiKey({ scope: 'orders:write' }), async (req, res) => {
+router.get('/orders/:ref', requireApiKey({ scope: 'orders:write' }), requireOrdersEnabled, async (req, res) => {
   const o = await findOwnOrder(req);
   if (!o) return res.status(404).json({ error: 'Order not found' });
   res.json(orders.publicOrder(o));
 });
 
-router.post('/orders/:ref/cancel', requireApiKey({ scope: 'orders:write' }), async (req, res) => {
+router.post('/orders/:ref/cancel', requireApiKey({ scope: 'orders:write' }), requireOrdersEnabled, async (req, res) => {
   const o = await findOwnOrder(req);
   if (!o) return res.status(404).json({ error: 'Order not found' });
   try {

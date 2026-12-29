@@ -89,6 +89,8 @@ model ShopSettings {
   // Optional feature switch: ask for an IMEI / serial number at the moment of
   // sale (and track warranty from it). Off by default — most shops don't need it.
   serialTracking Boolean  @default(false)
+  // Optional online / click-and-collect order management. Disabled by default.
+  ordersEnabled  Boolean  @default(false)
   // Hardware
   cashDrawer     Boolean  @default(false) // pulse the cash drawer on a cash sale (ESC/POS via the receipt printer)
   // Card terminal (Stripe Terminal / Square Terminal). Provider secrets are

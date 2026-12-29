@@ -321,6 +321,49 @@ test('purchasing: suppliers, reorder suggestion, PO receive updates stock + cost
   assert.equal((await admin.post(`/api/purchasing/orders/${po.data.id}/receive`, { items: [{ itemId: po.data.items[0].id, quantity: 1 }] })).status, 409);
 });
 
+test('orders: disabled by default, APIs blocked, then administrator can enable', async () => {
+  assert.equal((await admin.get('/api/settings')).data.ordersEnabled, false);
+
+  const k = await admin.post('/api/api-keys', {
+    name: 'orders-disabled-check',
+    scopes: ['products:read', 'orders:write'],
+    confirmPassword: PW,
+  });
+  assert.equal(k.status, 201, JSON.stringify(k.data));
+  const hdr = { authorization: `Bearer ${k.data.apiKey}` };
+  const api = client(srv.base);
+
+  const internal = await admin.get('/api/orders');
+  assert.equal(internal.status, 404);
+  assert.equal(internal.data.code, 'FEATURE_DISABLED');
+
+  const external = await api.post('/api/external/orders', {
+    externalId: 'disabled-order',
+    items: [{ sku: 'COLA-1', quantity: 1 }],
+  }, hdr);
+  assert.equal(external.status, 404);
+  assert.equal(external.data.code, 'FEATURE_DISABLED');
+
+  const externalList = await api.get('/api/external/orders', hdr);
+  assert.equal(externalList.status, 404);
+  assert.equal(externalList.data.code, 'FEATURE_DISABLED');
+
+  const externalDetail = await api.get('/api/external/orders/disabled-order', hdr);
+  assert.equal(externalDetail.status, 404);
+  assert.equal(externalDetail.data.code, 'FEATURE_DISABLED');
+
+  const externalCancel = await api.post('/api/external/orders/disabled-order/cancel', {}, hdr);
+  assert.equal(externalCancel.status, 404);
+  assert.equal(externalCancel.data.code, 'FEATURE_DISABLED');
+
+  // Product lookup remains available while order management is disabled.
+  assert.equal((await api.get('/api/external/products', hdr)).status, 200);
+
+  const enabled = await admin.put('/api/settings', { ordersEnabled: true, confirmPassword: PW });
+  assert.equal(enabled.status, 200, JSON.stringify(enabled.data));
+  assert.equal(enabled.data.ordersEnabled, true);
+});
+
 test('orders: API order reserves stock, kanban status, hand-over takes stock without billing', async () => {
   const cola = (await admin.get('/api/products')).data.find((p) => p.name === 'Cola 1L');
   const k = await admin.post('/api/api-keys', { name: 'orders', scopes: ['products:read', 'orders:write'], confirmPassword: PW });
