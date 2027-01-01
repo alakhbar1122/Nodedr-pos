@@ -18,25 +18,25 @@ const geistMono = Geist_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:1994";
 const description =
-  "ShopRetto is a free, open-source, offline-first Point of Sale and inventory management system for small retail shops. No subscription, no internet required.";
+  "Mech Gadgets is a free, open-source, offline-first Point of Sale and inventory management system for small retail shops. No subscription, no internet required.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ShopRetto | Offline-First POS & Inventory Management",
-    template: "%s | ShopRetto",
+    default: "Mech Gadgets | Offline-First POS & Inventory Management",
+    template: "%s | Mech Gadgets",
   },
   description,
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
-    siteName: "ShopRetto",
-    title: "ShopRetto | Offline-First POS & Inventory Management",
+    siteName: "Mech Gadgets",
+    title: "Mech Gadgets | Offline-First POS & Inventory Management",
     description,
   },
   twitter: {
     card: "summary",
-    title: "ShopRetto | Offline-First POS & Inventory Management",
+    title: "Mech Gadgets | Offline-First POS & Inventory Management",
     description,
   },
 };
@@ -44,11 +44,10 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "ShopRetto",
+  name: "Mech Gadgets",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Windows, Linux, Docker",
   description,
-  url: "https://github.com/Raktim94/shopretto",
   offers: {
     "@type": "Offer",
     price: "0",
@@ -56,8 +55,7 @@ const structuredData = {
   },
   publisher: {
     "@type": "Organization",
-    name: "Raktim Ranjit",
-    url: "https://www.raktimranjit.com/",
+    name: "SWIK TECH",
   },
 };
 

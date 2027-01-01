@@ -69,7 +69,7 @@ router.post('/test', async (req, res) => {
     Buffer.from([ESC, 0x40]), // initialize
     Buffer.from([ESC, 0x61, 0x01]), // center
     Buffer.from([ESC, 0x45, 0x01]), // bold on
-    Buffer.from('ShopRetto\n'),
+    Buffer.from('Mech Gadgets\n'),
     Buffer.from([ESC, 0x45, 0x00]), // bold off
     Buffer.from('Printer test OK\n'),
     Buffer.from([ESC, 0x61, 0x00]), // left

@@ -1,6 +1,6 @@
 [Unit]
-Description=ShopRetto (Docker Compose)
-Documentation=https://shopretto.nodedr.com/docs
+Description=Mech Gadgets (Docker Compose)
+Documentation=https://github.com/alakhbar1122/Nodedr-pos#readme
 Requires=docker.service
 After=docker.service network-online.target
 Wants=network-online.target

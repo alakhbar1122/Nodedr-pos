@@ -2,7 +2,7 @@ name: nodedr-pos
 
 services:
   backend:
-    image: ghcr.io/raktim94/nodedr-pos-backend:1.11.0
+    image: ghcr.io/alakhbar1122/nodedr-pos-backend:1.11.0
     container_name: nodedr-pos-backend
     hostname: nodedr-pos-backend
     restart: unless-stopped
@@ -53,7 +53,7 @@ services:
             en_US: USB passthrough for optional direct-USB thermal receipt printing. Safe to leave as-is with no printer attached.
 
   frontend:
-    image: ghcr.io/raktim94/nodedr-pos-frontend:1.11.0
+    image: ghcr.io/alakhbar1122/nodedr-pos-frontend:1.11.0
     container_name: nodedr-pos-frontend
     hostname: nodedr-pos-frontend
     restart: unless-stopped
@@ -69,16 +69,16 @@ services:
       ports:
         - container: "3000"
           description:
-            en_US: ShopRetto web interface
+            en_US: Mech Gadgets web interface
           protocol: tcp
 
   # Powers the in-app "Update now" button. Does nothing on its own (no
   # polling): when an admin presses the button, the backend tells it which
   # published version to move to, and it pulls that version of the two
-  # ShopRetto images above and recreates those two containers (nothing else).
+  # Mech Gadgets images above and recreates those two containers (nothing else).
   # Needs the Docker socket to do that; data in /DATA/AppData is untouched.
   updater:
-    image: ghcr.io/raktim94/nodedr-pos-updater:1.11.0
+    image: ghcr.io/alakhbar1122/nodedr-pos-updater:1.11.0
     container_name: nodedr-pos-updater
     hostname: nodedr-pos-updater
     restart: unless-stopped
@@ -93,7 +93,7 @@ services:
       volumes:
         - container: /var/run/docker.sock
           description:
-            en_US: Docker socket, used only by the in-app "Update now" button to move the two ShopRetto containers to a newer version.
+            en_US: Docker socket, used only by the in-app "Update now" button to move the two Mech Gadgets containers to a newer version.
 
 networks:
   nodedr-pos:
@@ -105,22 +105,22 @@ x-casaos:
     - amd64
     - arm64
   main: frontend
-  author: Raktim Ranjit
-  developer: Raktim94
+  author: SWIK TECH
+  developer: SWIK TECH
   category: Finance
-  icon: https://cdn.jsdelivr.net/gh/Raktim94/shopretto@master/casaos/icon.png
-  thumbnail: https://cdn.jsdelivr.net/gh/Raktim94/shopretto@master/casaos/thumbnail.png
+  icon: https://raw.githubusercontent.com/alakhbar1122/Nodedr-pos/customization/grocery-supermarket-pos/casaos/icon.png
+  thumbnail: https://raw.githubusercontent.com/alakhbar1122/Nodedr-pos/customization/grocery-supermarket-pos/casaos/thumbnail.png
   screenshot_link:
-    - https://cdn.jsdelivr.net/gh/Raktim94/shopretto@master/casaos/screenshot-1.png
-    - https://cdn.jsdelivr.net/gh/Raktim94/shopretto@master/casaos/screenshot-2.png
-    - https://cdn.jsdelivr.net/gh/Raktim94/shopretto@master/casaos/screenshot-3.png
+    - https://raw.githubusercontent.com/alakhbar1122/Nodedr-pos/customization/grocery-supermarket-pos/casaos/screenshot-1.png
+    - https://raw.githubusercontent.com/alakhbar1122/Nodedr-pos/customization/grocery-supermarket-pos/casaos/screenshot-2.png
+    - https://raw.githubusercontent.com/alakhbar1122/Nodedr-pos/customization/grocery-supermarket-pos/casaos/screenshot-3.png
   title:
-    en_US: ShopRetto
+    en_US: Mech Gadgets
   tagline:
     en_US: Offline-first point of sale and inventory for small retail shops
   description:
     en_US: |
-      ShopRetto is a free, open-source, offline-first Point of Sale and
+      Mech Gadgets is a free, open-source, offline-first Point of Sale and
       inventory management system for small retail shops. No subscription,
       no internet connection required, no data ever leaving your home
       server — it's built to run on your own hardware and stay there.
@@ -173,7 +173,7 @@ x-casaos:
       In-app confirmation dialogs replace the browser pop-ups.
 
       1.8.0 (2026-12-28):
-      NodeDR POS is now ShopRetto, with a new logo. Refunds are capped at what was paid, unpaid balances are cancelled
+      NodeDR POS is now Mech Gadgets, with a new logo. Refunds are capped at what was paid, unpaid balances are cancelled
       before cash is returned, the shift drawer and reports include every return, the checkout total stays on screen,
       and a repeated checkout no longer creates a second bill.
 
@@ -225,7 +225,7 @@ x-casaos:
 
       1.4.0 (2026-10-07):
       - New: in-app updates. Settings > Updates shows when a new version is
-        available and updates ShopRetto with one click.
+        available and updates Mech Gadgets with one click.
       - Many more currencies (incl. Hong Kong dollar), online orders, IMEI &
         warranty, purchasing, reports and more — see the project README.
 
@@ -250,7 +250,7 @@ x-casaos:
       management, barcode/QR scanning (USB scanner or phone/tablet camera),
       GST-inclusive billing, loyalty points, customer dues, and returns with
       store credit.
-  website: "https://www.raktimranjit.com/"
-  repo: "https://github.com/Raktim94/shopretto"
-  support: "https://github.com/Raktim94/shopretto/issues"
-  docs: "https://github.com/Raktim94/shopretto#readme"
+  website: "https://github.com/alakhbar1122/Nodedr-pos"
+  repo: "https://github.com/alakhbar1122/Nodedr-pos"
+  support: "https://github.com/alakhbar1122/Nodedr-pos/issues"
+  docs: "https://github.com/alakhbar1122/Nodedr-pos#readme"

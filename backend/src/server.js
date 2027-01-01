@@ -39,6 +39,7 @@ const { startScheduler } = require('./lib/scheduler');
 const { startSubmitter } = require('./lib/verifactu/service');
 const verifactuRoutes = require('./routes/verifactu');
 const { requireApiKey } = require('./middleware/apiKeyAuth');
+const { createBrowserOriginGuard } = require('./middleware/browserOrigin');
 const { handleMcp } = require('./mcp/http');
 
 const app = express();
@@ -59,6 +60,7 @@ app.use(helmet({ contentSecurityPolicy: false })); // CSP is served by the Next.
 app.use(compression()); // JSON/CSV shrink ~80%; PDFs are already compressed and skipped by the filter
 app.use(cors({ origin: FRONTEND_ORIGIN, credentials: true }));
 app.use(cookieParser());
+app.use(createBrowserOriginGuard({ frontendOrigin: FRONTEND_ORIGIN }));
 // Keep the exact received bytes for signed-webhook routes only — HMACs are
 // computed over the raw body, and buffering it everywhere would waste memory.
 app.use(

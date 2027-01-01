@@ -12,8 +12,8 @@
 // internal Docker network and only with UPDATER_TOKEN.
 const pkg = require('../../package.json');
 
-const REPO = process.env.UPDATE_REPO || 'Raktim94/shopretto';
-const BRANCH = process.env.UPDATE_BRANCH || 'master';
+const REPO = process.env.UPDATE_REPO || 'alakhbar1122/Nodedr-pos';
+const BRANCH = process.env.UPDATE_BRANCH || 'customization/grocery-supermarket-pos';
 const IMAGE = process.env.UPDATE_IMAGE || `ghcr.io/${REPO.toLowerCase().split('/')[0]}/nodedr-pos-backend`;
 const CACHE_MS = 10 * 60 * 1000;
 

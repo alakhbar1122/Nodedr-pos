@@ -5,7 +5,7 @@ import { Check, Copy } from "lucide-react";
 import { clsx } from "clsx";
 import { useTranslation } from "@/components/I18nProvider";
 
-const RAW_BASE = "https://raw.githubusercontent.com/Raktim94/shopretto/master/scripts";
+const RAW_BASE = "https://raw.githubusercontent.com/alakhbar1122/Nodedr-pos/customization/grocery-supermarket-pos/scripts";
 
 const OS_TABS = [
   {

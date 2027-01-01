@@ -16,7 +16,7 @@ name: Publish Docker images
 
 on:
   push:
-    branches: [master]
+    branches: [customization/grocery-supermarket-pos]
     paths:
       - "backend/**"
       - "frontend/**"

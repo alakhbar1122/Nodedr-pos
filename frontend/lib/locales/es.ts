@@ -32,7 +32,7 @@ export const es: Record<TranslationKey, string> = {
   "shell.lowStockAlerts": "{count} alertas de stock bajo",
   "shell.primaryNav": "Principal",
 
-  "login.title": "Iniciar sesión en ShopRetto",
+  "login.title": "Iniciar sesión en Mech Gadgets",
   "login.email": "Correo electrónico",
   "login.password": "Contraseña",
   "login.signingIn": "Iniciando sesión...",
@@ -41,7 +41,7 @@ export const es: Record<TranslationKey, string> = {
   "login.passwordRequired": "La contraseña es obligatoria",
   "login.failed": "No se pudo iniciar sesión",
 
-  "onboarding.welcome": "Te damos la bienvenida a ShopRetto",
+  "onboarding.welcome": "Te damos la bienvenida a Mech Gadgets",
   "onboarding.subtitle": "Configuremos tu tienda.",
   "onboarding.progress": "Progreso de la configuración",
   "onboarding.step.account": "Cuenta",
@@ -1013,7 +1013,7 @@ export const es: Record<TranslationKey, string> = {
   "settings.updates.updatingHint": "Tarda alrededor de un minuto. Tus datos no se tocan. No cierres esta página ni apagues la máquina.",
   "settings.updates.available": "La versión {version} está disponible.",
   "settings.updates.updateNow": "Actualizar ahora",
-  "settings.updates.updateHint": "Descarga la última versión y reinicia ShopRetto (alrededor de un minuto). Hazlo cuando no haya ninguna venta en curso.",
+  "settings.updates.updateHint": "Descarga la última versión y reinicia Mech Gadgets (alrededor de un minuto). Hazlo cuando no haya ninguna venta en curso.",
   "settings.updates.cantUpdate": "Esta instalación no puede actualizarse sola. Actualízala como la instalaste — consulta la",
   "settings.updates.releasesPage": "página de versiones",
   "settings.updates.unchanged": "La actualización terminó sin una versión nueva — ya estás en la última.",
@@ -1023,7 +1023,7 @@ export const es: Record<TranslationKey, string> = {
   "settings.updates.lastChecked": "Última comprobación {time}",
   "settings.updates.checking": "Buscando actualizaciones…",
   "settings.updates.checkFailed": "No se pudieron buscar actualizaciones",
-  "settings.updates.confirmUpdate": "actualizar ShopRetto",
+  "settings.updates.confirmUpdate": "actualizar Mech Gadgets",
 
   "settings.online.storesTitle": "WooCommerce, Shopify y otras tiendas",
   "settings.online.storesDesc1": "Los pedidos llegan mediante un webhook firmado y se convierten en pedidos de recogida/entrega; los cambios de stock de aquí se envían de vuelta a la tienda. Los productos se emparejan por ",
@@ -1324,7 +1324,7 @@ export const es: Record<TranslationKey, string> = {
   "quickstart.windowsNote": "Ejecútalo en PowerShell. Instala Docker Desktop con winget si falta — si Windows necesita reiniciarse para habilitar WSL2, reinicia y ejecuta el mismo comando otra vez.",
   "quickstart.osAria": "Sistema operativo",
   "quickstart.copyCommand": "Copiar comando",
-  "quickstart.desc": "Un solo comando: comprueba si Docker está instalado y lo instala si falta, y luego instala y arranca ShopRetto. ",
+  "quickstart.desc": "Un solo comando: comprueba si Docker está instalado y lo instala si falta, y luego instala y arranca Mech Gadgets. ",
   "quickstart.readScript": "Lee el script antes de ejecutarlo",
 
   "reportsCharts.dailyRevenueAria": "Ingresos diarios, {count} días",
@@ -1367,7 +1367,7 @@ export const es: Record<TranslationKey, string> = {
   "theme.toggle": "Alternar modo claro/oscuro",
 
   "updateBanner.availableLabel": "Actualización disponible:",
-  "updateBanner.ready": " ShopRetto {version} está listo (tienes {current}).",
+  "updateBanner.ready": " Mech Gadgets {version} está listo (tienes {current}).",
   "updateBanner.updateNow": "Actualizar ahora",
   "updateBanner.view": "Ver",
   "updateBanner.dismissAria": "Descartar aviso de actualización",
