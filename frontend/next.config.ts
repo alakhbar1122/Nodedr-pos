@@ -19,6 +19,7 @@ const STORE_BUILD = process.env.NODEDR_STORE_BUILD === "1";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  outputFileTracingRoot: process.cwd(),
   ...(STORE_BUILD ? { images: { unoptimized: true } } : {}),
   async rewrites() {
     return [
