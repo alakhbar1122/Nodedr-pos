@@ -1,0 +1,48 @@
+name: Mech Gadgets Windows Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - customization/grocery-supermarket-pos
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "packaging/windows-store/shell/**"
+      - "packaging/windows-installer/**"
+      - ".github/workflows/build-mech-gadgets-windows.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mech-gadgets-windows-installer
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Windows x64 EXE
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build Mech Gadgets installer
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File packaging/windows-installer/build.ps1
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: Mech-Gadgets-Windows-1.11.0
+          path: packaging/windows-installer/build/dist/**/*.exe
+          if-no-files-found: error
+          retention-days: 30

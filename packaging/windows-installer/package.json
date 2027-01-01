@@ -1,0 +1,14 @@
+{
+  "name": "mech-gadgets-windows-installer",
+  "version": "1.11.0",
+  "private": true,
+  "description": "Windows x64 installer for Mech Gadgets",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build:win": "electron-builder --win nsis --x64 --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "electron-builder": "26.0.12",
+    "electron": "45.4.1"
+  }
+}

@@ -1,0 +1,40 @@
+appId: com.swiktech.mechgadgets
+productName: Mech Gadgets
+executableName: MechGadgets
+
+directories:
+  app: build/app
+  output: ../dist/mech-gadgets-windows-installer
+
+files:
+  - "**/*"
+
+extraResources:
+  - from: build/payload
+    to: nodedr
+    filter:
+      - "**/*"
+
+asar: true
+
+artifactName: Mech-Gadgets-Setup-${version}.${ext}
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  signAndEditExecutable: false
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mech Gadgets
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+
+electronVersion: 45.4.1
